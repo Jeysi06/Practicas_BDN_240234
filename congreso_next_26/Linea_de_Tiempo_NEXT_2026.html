@@ -157,10 +157,11 @@ let uploadURLs = [];
 const openCards = new Set();
 const search = get('search');
 const dayFilter = get('dayFilter');
-let state = {teacher:'', group:'', edits:{}};
+const defaultTeacher = 'M.T.I. Marco A. Ramírez Hernández';
+let state = {teacher:defaultTeacher, group:'', edits:{}};
 try {
   const saved = JSON.parse(localStorage.getItem(key));
-  if (saved && saved.edits) state = saved;
+  if (saved && saved.edits) state = {...saved, teacher:saved.teacher || defaultTeacher};
 } catch {}
 function text(tag, value, className) {
   const element = document.createElement(tag);
@@ -526,7 +527,7 @@ function restoredState(data) {
       edits[original.id] = {reflection:entry.reflection,evidences};
     }
   }
-  return {teacher:data.teacher,group:data.group,edits};
+  return {teacher:data.teacher || defaultTeacher,group:data.group,edits};
 }
 get('restore').addEventListener('click', () => get('backupFile').click());
 get('backupFile').addEventListener('change', async event => {
