@@ -3,14 +3,14 @@
   "engine": "MySQL 8.0.44 (mysqldump 10.13)",
   "charset": "utf8mb4",
   "collation": "utf8mb4_0900_ai_ci",
-  "source": "respaldo211126_reducido_11000.sql",
-  "sourceSha256": "a806c706ba8270da62cd0a1f814a798e4d8bb3dda1f602811831ea396163d759",
-  "generated": "2026-11-21",
+  "source": "respaldo061226.sql",
+  "sourceSha256": "3ca11b7e4ba91f040dc95a665664ff9de3208ef110cfa07b921c6938505298cf",
+  "generated": "2026-12-06",
   "totals": {
     "tables": 25,
     "columns": 189,
     "foreignKeys": 36,
-    "rows": 78854,
+    "rows": 103915,
     "views": 41,
     "procedures": 3,
     "triggers": 72
@@ -148,8 +148,8 @@
       "group": "tb",
       "groupLabel": "tb · Entidades principales",
       "description": "Bitácora de auditoría: registra las operaciones Create, Read, Update y Delete realizadas sobre las tablas, con el usuario de base de datos y la fecha.",
-      "rowCount": 41161,
-      "autoIncrementNext": 80076,
+      "rowCount": 53692,
+      "autoIncrementNext": 92607,
       "primaryKey": [
         "ID"
       ],
@@ -2729,8 +2729,8 @@
       "group": "tbd",
       "groupLabel": "tbd · Detalle y asociaciones",
       "description": "Componentes de una dirección organizados en jerarquía (tipo y valor), ligados a una dirección de usuario.",
-      "rowCount": 0,
-      "autoIncrementNext": null,
+      "rowCount": 33,
+      "autoIncrementNext": 34,
       "primaryKey": [
         "ID"
       ],
@@ -3472,7 +3472,7 @@
       "group": "tbd",
       "groupLabel": "tbd · Detalle y asociaciones",
       "description": "Relación entre productos y los usuarios que los proveen, con el tipo de titularidad (Owner, Reseller o Distributor).",
-      "rowCount": 12,
+      "rowCount": 7509,
       "autoIncrementNext": null,
       "primaryKey": [
         "user_ID",
@@ -3985,7 +3985,7 @@
       "group": "tbd",
       "groupLabel": "tbd · Detalle y asociaciones",
       "description": "Lista de deseos: productos que cada usuario guarda para consultar después; su clave primaria es compuesta.",
-      "rowCount": 0,
+      "rowCount": 5000,
       "autoIncrementNext": null,
       "primaryKey": [
         "user_ID",
@@ -4904,7 +4904,7 @@
       ],
       "kind": "logical_audit",
       "isForeignKey": false,
-      "eventCountInBackup": 6,
+      "eventCountInBackup": 7,
       "triggerCount": 3
     },
     {
@@ -4964,7 +4964,7 @@
       ],
       "kind": "logical_audit",
       "isForeignKey": false,
-      "eventCountInBackup": 0,
+      "eventCountInBackup": 33,
       "triggerCount": 3
     },
     {
@@ -5024,7 +5024,7 @@
       ],
       "kind": "logical_audit",
       "isForeignKey": false,
-      "eventCountInBackup": 12,
+      "eventCountInBackup": 7509,
       "triggerCount": 3
     },
     {
@@ -5069,7 +5069,7 @@
       ],
       "kind": "logical_audit",
       "isForeignKey": false,
-      "eventCountInBackup": 0,
+      "eventCountInBackup": 5000,
       "triggerCount": 3
     }
   ]

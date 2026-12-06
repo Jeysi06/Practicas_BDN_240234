@@ -2,71 +2,126 @@
 
 **Estudiante:** Jeysi Damari Lara Cruz  
 **Matrícula:** `240234`  
-**Rama de trabajo:** `practica04`  
-**Base de datos:** `db_test_7b` (MySQL 8)  
-**Herramientas:** MySQL CMD, MySQL Workbench, Visual Studio Code, Git y GitHub.  
-**Repositorio:** [Practicas_BDN_240234](https://github.com/Jeysi06/Practicas_BDN_240234)
+**Rama de trabajo original:** `practica04` (integrada posteriormente en `master`)  
+**Base de datos:** `db_test_7b` — MySQL 8.0  
+**Herramientas:** MySQL CMD, MySQL Workbench, Visual Studio Code, Git y GitHub  
+**Repositorio:** [Practicas_BDN_240234](https://github.com/Jeysi06/Practicas_BDN_240234)  
+**Última actualización documental:** 6 de diciembre de 2026  
+**Respaldo utilizado:** `respaldo061226.sql`
 
 ## 1. Descripción
 
-Se documentaron cinco simulaciones de compras en una base de datos relacional: carritos, órdenes, proveedores, métodos de pago, transacciones, entregas, reclamaciones, reembolsos y cancelaciones por inventario insuficiente.
+Esta práctica documenta **cinco simulaciones de compra** en una base de datos relacional de comercio electrónico. Se trabajó con usuarios y roles, carritos, órdenes por proveedor, métodos de pago, transacciones bancarias simuladas, envíos, reclamaciones, reemplazos, reembolsos y cancelaciones por inventario insuficiente.
+
+Además, se verificó la integridad de la información, se incorporaron datos de prueba para proveedores y listas de deseos y se sincronizaron el **Diagrama Entidad-Relación Interactivo** y el **Diccionario de Datos** con el respaldo actualizado del **6 de diciembre de 2026**.
 
 ## 2. Casos de prueba
 
 | Caso | Comprador | Carrito | Órdenes | Resultado |
 |---|---:|---:|---|---|
-| 1. Compra exitosa | 7524 | 9 | 3 | Pago aprobado, entrega completada |
-| 2. Reclamación y reenvío | 3369 | 10 | 4, 5, 6 | Tres vendedores, 18 pagos y reenvío |
-| 3. Cancelación parcial | 5953 | 11 | 7 | Reembolso de $1,699.00 y entrega |
-| 4. Recolección | 1640 | 12 | 8 | DHL: intento fallido + recolección |
-| 5. Inventario insuficiente | 3749 | 13 | 9 | Pago rechazado, orden cancelada |
+| **1. Compra exitosa** | 7524 | 9 | 3 | Pago con tarjeta de débito aprobado y entrega completada. |
+| **2. Reclamación y reenvío** | 3369 | 10 | 4, 5 y 6 | Tres vendedores, 18 pagos registrados y reemplazo entregado. |
+| **3. Cancelación parcial** | 5953 | 11 | 7 | Pago con Spin, reembolso parcial de $1,699.00 y entrega. |
+| **4. Recolección** | 1640 | 12 | 8 | Pago SPEI; envío DHL fallido y recolección posterior. |
+| **5. Inventario insuficiente** | 3749 | 13 | 9 | Pago con cupón rechazado y orden cancelada. |
 
-**Caso 2 — ¿Por qué tres órdenes?** Hay un comprador (3369) y un carrito (10), pero sus diez productos corresponden a tres proveedores distintos (7525, 7526 y 7527). Se creó una orden por proveedor: 4 por $41,088.00; 5 por $12,253.45 y 6 por $1,407.00.
+**Caso 2 — Tres órdenes para un carrito:** el comprador `3369` realizó un solo carrito (`10`), pero los productos correspondían a tres proveedores: `7525`, `7526` y `7527`. Por ello se generaron las órdenes `4` ($41,088.00), `5` ($12,253.45) y `6` ($1,407.00). La reclamación de la orden `4` por un monitor LG dañado quedó en estado `Completed`; sus envíos original y de reemplazo se registraron como `Delivered`.
 
-**Caso 3:** pago Spin por $5,294.00; cancelación de la webcam y reembolso de $1,699.00; subtotal final $3,595.00.  
-**Caso 4:** pago SPEI de $25,194.00, entrega domiciliaria fallida y recolección simulada.  
-**Caso 5:** producto 73 sin existencias, pago 22 rechazado, orden 9 cancelada, cupón 5 activo (esto no confirma saldo restituido).
+**Caso 3 — Cancelación parcial:** el pago simulado mediante Spin fue de **$5,294.00**. Se canceló una webcam Logitech C920 y se registró **un reembolso monetario de $1,699.00**, por lo que el subtotal final de la orden `7` fue **$3,595.00**.
 
-## 3. Trazabilidad y auditoría
+**Caso 4 — Recolección:** se aprobó un pago SPEI de **$25,194.00**. Tras un intento de entrega fallido mediante DHL, se completó la recolección simulada; la orden `8` quedó en estado `Delivered`.
 
-- [Vista del Caso 1](#consultas-de-verificación): `vw_trazabilidad_caso1`.
-- [Vista del Caso 2](#consultas-de-verificación): `vw_trazabilidad_caso2`.
-- Caso 3: `vw_practica04_caso_3` — 26 movimientos (`80016`–`80041`).
-- Caso 4: `vw_practica04_caso_4` — 21 movimientos (`80042`–`80062`).
-- Caso 5: `vw_practica04_caso_5` — 13 movimientos (`80063`–`80075`).
+**Caso 5 — Inventario insuficiente:** el producto `73` no tenía existencias. El pago `22` fue rechazado y la orden `9` quedó en estado `Canceled`. El cupón `5` permaneció activo, lo cual **no demuestra** la restitución de un saldo.
 
-La tabla `tb_logs` guarda la tabla y el registro afectado mediante `table_name` y `record_id`. **No son claves foráneas**: en el diagrama se representan como **24 enlaces lógicos de auditoría**, con líneas doradas discontinuas que se pueden mostrar u ocultar. Las claves foráneas reales siguen siendo **36**.
+## 3. Estructura y contenido del respaldo actualizado
 
-Los roles y conexiones mostrados en las vistas documentan el procedimiento; algunos `db_user` guardados por los triggers aparecen como `root@localhost`, sin que ello pruebe la conexión usada originalmente.
+El archivo `respaldo061226.sql` contiene la estructura y los datos exportados de `db_test_7b` con las siguientes cifras:
 
-## 4. Catálogo reducido para la documentación
+| Elemento | Cantidad |
+|---|---:|
+| Tablas | **25** |
+| Columnas | **189** |
+| Claves foráneas reales | **36** |
+| Vistas | **41** |
+| Triggers | **72** |
+| Procedimientos almacenados | **3** |
+| Filas exportadas en total | **103,915** |
+| Registros de auditoría en `tb_logs` | **53,692** |
 
-Se creó una **copia de respaldo de prueba** con **11,000 productos**, reducida desde los 15,014 originales. Se eliminaron 4,014 productos no utilizados y 4,296 asociaciones dependientes en `tb_product_categories`, manteniendo los registros de todos los casos, incluidos los productos 73 y 11540.
+### Datos principales verificados
 
-El respaldo reducido conserva **25 tablas, 189 columnas, 36 claves foráneas, 41 vistas, 72 triggers, 3 procedimientos** y **78,854 registros de datos exportados**. La tabla `tbd_order_items` tiene 22 registros (dato corregido respecto a una versión anterior del diccionario).
+| Tabla o concepto | Cantidad | Observación |
+|---|---:|---|
+| `tb_users` | 7,523 | Usuarios registrados. |
+| `tb_people` | 7,506 | Registros de personas. |
+| `tb_products` | 11,000 | Catálogo conservado en el respaldo. |
+| `tb_product_categories` | 11,423 | Relaciones activas; los 11,000 productos tienen categoría y se utilizan 90 categorías. |
+| `tbd_products_users_providers` | 7,509 | Relaciones correspondientes a **7,500 proveedores distintos**, incluidos proveedores simulados para la práctica. |
+| `tbd_users_wishlist_products` | 5,000 | Relaciones de listas de deseos generadas para pruebas. |
+| `tb_user_addresses` | 5 | Direcciones de los compradores de los cinco casos. |
+| `tbd_address_components` | 33 | 25 componentes principales, 5 números exteriores y 3 colonias. |
+| `tb_orders` | 7 | 6 entregadas y 1 cancelada. |
+| `tbd_order_items` | 22 | 21 registros en órdenes entregadas y 1 en la orden cancelada. |
+| `tb_payments` | 22 | 18 aprobados y 4 rechazados. |
+| `tb_payment_transaction` | 22 | Una transacción por pago. |
+| `tb_shipments` | 7 | Incluye envíos originales, reemplazo y entrega fallida. |
+| `tb_returns` | 1 | Reclamación del Caso 2, resuelta mediante reemplazo. |
+| `tb_refunds` | 1 | Reembolso monetario del Caso 3, por $1,699.00. |
 
-El historial `tb_logs` se conserva íntegro: puede registrar operaciones históricas sobre productos que ya no forman parte del catálogo reducido. **No se cambió la base de datos MySQL instalada en tu equipo**.
+El catálogo `tbc_payment_methods_types` conserva **6 tipos de pago**: débito, crédito, Spin digital, efectivo, SPEI y cupón. En `tbd_user_payment_methods` hay **5 métodos registrados** por los compradores; efectivo no fue utilizado en los cinco casos. La tabla adicional `tb_payment_methods` permanece vacía, sin claves foráneas entrantes declaradas.
 
-## 5. Documentación y archivos
+**Nota sobre las cifras anteriores:** una versión previa de documentación utilizaba **78,854 filas exportadas**. El respaldo del 6 de diciembre contiene **103,915**. El catálogo de 11,000 productos procede del trabajo previo de reducción para documentación; la presente actualización incorpora principalmente asociaciones de proveedores, listas de deseos, componentes de direcciones y sus eventos de auditoría. No se agregaron registros artificiales para alcanzar 48 componentes de dirección ni dos reembolsos monetarios.
 
-Los siguientes recursos permiten consultar la estructura y documentación de la base de datos `db_test_7b`, actualizada para la Práctica 04.
+## 4. Trazabilidad y auditoría
 
-- [Diagrama Entidad-Relación Extendido (MERE)](https://jeysi06.github.io/Practicas_BDN_240234/practica04/docs/Diagrama_ER_Interactivo/)
-- [Diccionario de datos](https://jeysi06.github.io/Practicas_BDN_240234/practica04/docs/Diccionario_Datos/)
+- **Caso 1:** vista `vw_trazabilidad_caso1`.
+- **Caso 2:** vista `vw_trazabilidad_caso2`.
+- **Caso 3:** vista `vw_practica04_caso_3` — 26 movimientos (`80016`–`80041`).
+- **Caso 4:** vista `vw_practica04_caso_4` — 21 movimientos (`80042`–`80062`).
+- **Caso 5:** vista `vw_practica04_caso_5` — 13 movimientos (`80063`–`80075`).
 
+La tabla `tb_logs` conserva eventos de creación, actualización y eliminación, así como registros de lectura cuando fueron auditados. Sus columnas `table_name` y `record_id` identifican lógicamente el objeto auditado, **pero no constituyen claves foráneas**. El diagrama permite mostrar u ocultar **24 enlaces lógicos de auditoría**, independientes de las **36 claves foráneas reales**.
 
-**Nota de GitHub:** los archivos HTML se abren directamente en tu navegador o desde GitHub Pages. Al hacer clic en GitHub sobre `index.html` normalmente se muestra su código en vez de ejecutar el proyecto.
+Los valores de `db_user` registrados por los triggers pueden reflejar el definidor o contexto de ejecución (por ejemplo, `root@localhost`); por sí solos no demuestran qué cuenta inició originalmente cada operación.
+
+## 5. Documentación interactiva
+
+La estructura, los conteos y los metadatos de los proyectos fueron actualizados a partir del respaldo del 6 de diciembre, conservando sus funcionalidades de navegación e interacción.
+
+- [**Diagrama Entidad-Relación Extendido (MERE)**](https://jeysi06.github.io/Practicas_BDN_240234/practica04/docs/Diagrama_ER_Interactivo/)
+- [**Diccionario de Datos**](https://jeysi06.github.io/Practicas_BDN_240234/practica04/docs/Diccionario_Datos/)
+
+Los archivos principales se encuentran en `practica04/docs/Diagrama_ER_Interactivo/index.html` y `practica04/docs/Diccionario_Datos/index.html`. Ambos proyectos incluyen un archivo `data/schema.json` con la información actualizada.
+
+> **Publicación:** los enlaces de GitHub Pages mostrarán la actualización después de subir los archivos al repositorio y completar su publicación. En la vista de archivos de GitHub, `index.html` se muestra como código; para utilizar la interfaz hay que abrirlo en un navegador o acceder a GitHub Pages.
 
 ## 6. Consultas de verificación
 
 ```sql
+-- Auditoría de los cinco casos
 SELECT * FROM db_test_7b.vw_trazabilidad_caso1;
 SELECT * FROM db_test_7b.vw_trazabilidad_caso2;
 SELECT * FROM db_test_7b.vw_practica04_caso_3 ORDER BY log_ID;
 SELECT * FROM db_test_7b.vw_practica04_caso_4 ORDER BY log_ID;
 SELECT * FROM db_test_7b.vw_practica04_caso_5 ORDER BY log_ID;
+
+-- Conteos de los datos de prueba incorporados
+SELECT COUNT(*) FROM db_test_7b.tbd_products_users_providers;
+SELECT COUNT(DISTINCT user_ID) FROM db_test_7b.tbd_products_users_providers;
+SELECT COUNT(*) FROM db_test_7b.tbd_users_wishlist_products;
+SELECT COUNT(*) FROM db_test_7b.tbd_address_components;
+
+-- Estados de las órdenes
+SELECT fulfillment_status, COUNT(*) AS total
+FROM db_test_7b.tb_orders
+WHERE ID IN (3, 4, 5, 6, 7, 8, 9)
+GROUP BY fulfillment_status;
 ```
 
-## 7. Resultados
+## 7. Resultados y consideraciones
 
-Los cinco escenarios documentan el uso de usuarios, roles, proveedores, pagos, estados de órdenes y auditoría. Los envíos, métodos de pago y cupones son simulaciones académicas. Un pago rechazado no equivale a una deuda saldada, y un cupón activo no prueba devolución de saldo.
+Los cinco casos permiten comprobar los flujos de compra, pago, entrega, reclamación, reembolso y cancelación, junto con su trazabilidad. Las incorporaciones de proveedores y listas de deseos son **datos simulados para fines académicos**; no representan relaciones comerciales reales ni acciones confirmadas de los usuarios.
+
+Un pago rechazado no equivale a una deuda saldada. Una reclamación resuelta mediante reemplazo no implica un segundo reembolso monetario y un cupón activo no demuestra devolución de saldo.
+
+**Respaldo de referencia:** `respaldo061226.sql` (6 de diciembre de 2026). Se recomienda conservarlo de forma privada: puede incluir datos de usuarios y definiciones internas del servidor. La documentación publicada en GitHub Pages no requiere exponer el respaldo SQL completo.

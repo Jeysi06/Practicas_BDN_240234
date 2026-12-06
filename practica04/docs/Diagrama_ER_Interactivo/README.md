@@ -1,31 +1,35 @@
 # Diagrama ER interactivo · db_test_7b
 
-Actualizado **a partir del proyecto original** usando el respaldo `respaldo211126_reducido_11000.sql` (SHA-256 `a806c706ba8270da62cd0a1f814a798e4d8bb3dda1f602811831ea396163d759`).
+Versión actualizada el **6 de diciembre de 2026** desde el respaldo real `respaldo061226.sql`.
+
+**SHA-256 del SQL:** `3ca11b7e4ba91f040dc95a665664ff9de3208ef110cfa07b921c6938505298cf`
 
 ## Abrir
 
-Abre `index.html` con doble clic en un navegador moderno. No requiere MySQL en ejecución ni conexión a internet.
+Abre `index.html` con doble clic en un navegador. No necesita ejecutar MySQL ni disponer de un servidor web.
 
-## Contenido
+## Datos del respaldo
 
-- 25 tablas, 189 columnas, 36 claves foráneas, 41 vistas, 72 triggers y 3 procedimientos.
-- 78,854 registros de muestra contenidos en el respaldo.
-- Se preservó el diseño original y las herramientas de consulta y navegación.
-- Se actualizaron las columnas, claves primarias, foráneas y compuestas, índices, restricciones y los conteos.
-- El SQL no fue ejecutado ni se modificó la base de datos.
+- **25 tablas**, **189 columnas**, **36 claves foráneas reales**.
+- **103,915 filas exportadas**, 41 vistas, 72 disparadores y 3 procedimientos.
+- `tb_products`: 11,000; `tb_product_categories`: 11,423.
+- `tbd_products_users_providers`: **7,509 asociaciones** (7,500 usuarios proveedores distintos verificados previamente en MySQL). Los proveedores masivos son **simulados para la práctica**.
+- `tbd_users_wishlist_products`: **5,000** registros simulados.
+- `tbd_address_components`: **33** componentes.
+- `tb_logs`: **53,692** registros de auditoría.
+- `tb_orders`: 7; `tbd_order_items`: 22; `tb_refunds`: 1; `tb_returns`: 1.
+
+Las cantidades corresponden a las sentencias `INSERT` del respaldo, no a consultas en vivo. Los cinco casos de prueba mantienen sus órdenes y su trazabilidad.
 
 ## Archivos
 
-- `data/schema.json`: metadatos estructurados derivados del respaldo.
-- `index.html`: visualización con el mismo diseño de la versión original.
+- `index.html`: interfaz original y sus estilos conservados.
+- `data/schema.json`: metadatos de esquema, relaciones, conteos y vínculos de auditoría.
+- La búsqueda, filtros, zoom, arrastre, relaciones animadas y control de auditoría permanecen funcionales.
 
-## Controles
+## Precisiones
 
-Búsqueda, agrupación, zoom, arrastre, resaltado de relaciones y animación: se conservan los controles originales.
-
-## Auditoría y productos
-
-- `tb_logs` se enlaza **lógicamente** con las tablas auditables; **no se añadieron FOREIGN KEY**. En el diagrama, las líneas doradas discontinuas representan esta auditoría y pueden ocultarse desde la barra de herramientas.
-- Catálogo reducido a **11,000 productos** preservando todos los identificadores utilizados en los casos 1–5 (incluido el producto 11540).
-- Las asociaciones de categorías de los productos retirados se eliminaron del respaldo de prueba; las operaciones de auditoría históricas se conservaron.
-- La información procede exclusivamente de `respaldo211126_reducido_11000.sql`, no de consultas en vivo.
+- Las **36 relaciones FK** son restricciones auténticas del esquema.
+- Los **24 vínculos lógicos** desde `tb_logs` se representan aparte; **no** son nuevas claves foráneas.
+- El respaldo recibido declara `DEFINER=root@localhost` en algunos objetos; **no se modificó ni ejecutó** ese SQL. Una restauración independiente debe comprobar cuentas y permisos de los definidores.
+- Este proyecto solo lee los metadatos ya exportados; no modifica datos de MySQL.

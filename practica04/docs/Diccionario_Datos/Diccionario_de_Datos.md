@@ -1,21 +1,21 @@
 # Diccionario de Datos — db_test_7b
 
 **Motor:** MySQL 8.0.44 (mysqldump 10.13)  
-**Respaldo de referencia:** `respaldo211126_reducido_11000.sql`  
-**SHA-256:** `a806c706ba8270da62cd0a1f814a798e4d8bb3dda1f602811831ea396163d759`  
+**Respaldo de referencia:** `respaldo061226.sql`  
+**SHA-256:** `3ca11b7e4ba91f040dc95a665664ff9de3208ef110cfa07b921c6938505298cf`  
 **Charset / collation:** `utf8mb4` / `utf8mb4_0900_ai_ci`
 
-**Resumen:** 25 tablas · 189 columnas · 36 claves foráneas · **78,854 registros** · 41 vistas · 72 triggers · 3 procedimientos.
+**Resumen:** 25 tablas · 189 columnas · 36 claves foráneas · **103,915 registros** · 41 vistas · 72 triggers · 3 procedimientos.
 
 ## Alcance y verificación
 
-Los registros por tabla son las filas incluidas en las sentencias `INSERT` del respaldo `respaldo211126_reducido_11000.sql`. No son consultas en vivo. Las descripciones son editoriales y se conservaron del proyecto original cuando siguen aplicando; se ajustaron según los nombres y relaciones del respaldo. No se ejecutó SQL ni se modificó la base de datos.
+Los registros por tabla son las filas incluidas en las sentencias `INSERT` del respaldo `respaldo061226.sql`. No son consultas en vivo. Las descripciones son editoriales y se conservaron del proyecto original cuando siguen aplicando; se ajustaron según los nombres y relaciones del respaldo. No se ejecutó SQL ni se modificó la base de datos.
 
 ## Registros por tabla
 
 | Tabla | Grupo | Columnas | Registros |
 |---|---|---:|---:|
-| [tb_logs](#tb_logs) | tb | 8 | 41,161 |
+| [tb_logs](#tb_logs) | tb | 8 | 53,692 |
 | [tb_product_categories](#tb_product_categories) | tb | 5 | 11,423 |
 | [tb_products](#tb_products) | tb | 9 | 11,000 |
 | [tb_users](#tb_users) | tb | 8 | 7,523 |
@@ -25,7 +25,7 @@ Los registros por tabla son las filas incluidas en las sentencias `INSERT` del r
 | [tb_payments](#tb_payments) | tb | 8 | 22 |
 | [tbd_carts_items](#tbd_carts_items) | tbd | 7 | 22 |
 | [tbd_order_items](#tbd_order_items) | tbd | 10 | 22 |
-| [tbd_products_users_providers](#tbd_products_users_providers) | tbd | 8 | 12 |
+| [tbd_products_users_providers](#tbd_products_users_providers) | tbd | 8 | 7,509 |
 | [tb_orders](#tb_orders) | tb | 11 | 7 |
 | [tb_shipments](#tb_shipments) | tb | 8 | 7 |
 | [tbc_payment_methods_types](#tbc_payment_methods_types) | tbc | 6 | 6 |
@@ -38,10 +38,10 @@ Los registros por tabla son las filas incluidas en las sentencias `INSERT` del r
 | [tbd_cancellation_items](#tbd_cancellation_items) | tbd | 7 | 1 |
 | [tbd_return_items](#tbd_return_items) | tbd | 7 | 1 |
 | [tb_payment_methods](#tb_payment_methods) | tb | 6 | 0 |
-| [tbd_address_components](#tbd_address_components) | tbd | 8 | 0 |
-| [tbd_users_wishlist_products](#tbd_users_wishlist_products) | tbd | 5 | 0 |
+| [tbd_address_components](#tbd_address_components) | tbd | 8 | 33 |
+| [tbd_users_wishlist_products](#tbd_users_wishlist_products) | tbd | 5 | 5,000 |
 
-**Total:** 25 tablas · 189 columnas · 78,854 registros.
+**Total:** 25 tablas · 189 columnas · 103,915 registros.
 
 ## Vinculación lógica de la bitácora `tb_logs` (no es FOREIGN KEY)
 
@@ -50,7 +50,7 @@ La tabla `tb_logs` **no tiene claves foráneas**. Sus columnas `table_name` y `r
 - `tb_logs.table_name`: tabla afectada.
 - `tb_logs.record_id`: identificador del registro en esa tabla (habitualmente `ID`).
 - `tb_logs.db_user`: usuario almacenado por la auditoría; puede reflejar el contexto del trigger.
-- Los registros históricos pueden referirse a productos que ya no se incluyen en la copia reducida del catálogo.
+- Los registros históricos pueden referirse a productos que ya no se incluyen en el respaldo actual.
 
 ## Tablas y columnas
 
@@ -78,8 +78,8 @@ DEFAULT «—» significa que no se declara valor predeterminado. PK = clave pri
 ### tb_logs
 
 - **Descripción:** Bitácora de auditoría: registra las operaciones Create, Read, Update y Delete realizadas sobre las tablas, con el usuario de base de datos y la fecha.
-- **Registros:** 41,161
-- **Clave primaria:** ID · **Próximo AUTO_INCREMENT:** 80076
+- **Registros:** 53,692
+- **Clave primaria:** ID · **Próximo AUTO_INCREMENT:** 92607
 
 | Columna | Tipo | NULL | DEFAULT | Clave | Referencia | Extra | Descripción |
 |---|---|---|---|---|---|---|---|
@@ -426,7 +426,7 @@ DEFAULT «—» significa que no se declara valor predeterminado. PK = clave pri
 ### tbd_address_components
 
 - **Descripción:** Componentes de una dirección organizados en jerarquía (tipo y valor), ligados a una dirección de usuario.
-- **Registros:** 0
+- **Registros:** 33
 - **Clave primaria:** ID
 
 | Columna | Tipo | NULL | DEFAULT | Clave | Referencia | Extra | Descripción |
@@ -514,7 +514,7 @@ DEFAULT «—» significa que no se declara valor predeterminado. PK = clave pri
 ### tbd_products_users_providers
 
 - **Descripción:** Relación entre productos y los usuarios que los proveen, con el tipo de titularidad (Owner, Reseller o Distributor).
-- **Registros:** 12
+- **Registros:** 7,509
 - **Clave primaria:** user_ID, product_ID
 
 | Columna | Tipo | NULL | DEFAULT | Clave | Referencia | Extra | Descripción |
@@ -579,7 +579,7 @@ DEFAULT «—» significa que no se declara valor predeterminado. PK = clave pri
 ### tbd_users_wishlist_products
 
 - **Descripción:** Lista de deseos: productos que cada usuario guarda para consultar después; su clave primaria es compuesta.
-- **Registros:** 0
+- **Registros:** 5,000
 - **Clave primaria:** user_ID, product_ID
 
 | Columna | Tipo | NULL | DEFAULT | Clave | Referencia | Extra | Descripción |
