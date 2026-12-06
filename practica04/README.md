@@ -7,13 +7,14 @@
 **Herramientas:** MySQL CMD, MySQL Workbench, Visual Studio Code, Git y GitHub  
 **Repositorio:** [Practicas_BDN_240234](https://github.com/Jeysi06/Practicas_BDN_240234)  
 **Última actualización documental:** 6 de diciembre de 2026  
-**Respaldo utilizado:** `respaldo_db_test_7b_final_061226.sql` (adjuntado como `respaldo061226_2.sql`)
+**Último commit de documentación:** `f6eff1c` (rama `master`)  
+**Respaldo utilizado:** `respaldo_db_test_7b_final_061226.sql` (exportado el 6 de diciembre de 2026 a las 09:49:23)
 
 ## 1. Descripción
 
 Esta práctica documenta **cinco simulaciones de compra** en una base de datos relacional de comercio electrónico. Se trabajó con usuarios y roles, carritos, órdenes por proveedor, métodos de pago, transacciones bancarias simuladas, envíos, reclamaciones, reemplazos, reembolsos y cancelaciones por inventario insuficiente.
 
-Además, se verificó la integridad de la información, se incorporaron datos de prueba para proveedores y listas de deseos y se prepararon versiones actualizadas del **Diagrama Entidad-Relación Interactivo** y el **Diccionario de Datos** a partir del respaldo del **6 de diciembre de 2026**.
+Además, se verificó la integridad de la información, se incorporaron datos de prueba para proveedores y listas de deseos y se actualizaron y publicaron el **Diagrama Entidad-Relación Interactivo** y el **Diccionario de Datos** a partir del respaldo definitivo del **6 de diciembre de 2026**.
 
 ## 2. Casos de prueba
 
@@ -69,7 +70,17 @@ El respaldo definitivo del 6 de diciembre de 2026 contiene la estructura y los d
 | `tb_returns` | 1 | Reclamación del Caso 2, resuelta mediante reemplazo. |
 | `tb_refunds` | 1 | Reembolso monetario del Caso 3, por $1,699.00. |
 
-El catálogo `tbc_payment_methods_types` conserva **6 tipos de pago**: débito, crédito, Spin digital, efectivo, SPEI y cupón. En `tbd_user_payment_methods` hay **5 métodos registrados** por los compradores; efectivo no fue utilizado en los cinco casos. La tabla adicional `tb_payment_methods` ahora contiene **5 registros activos**, incorporados conforme al requisito de la práctica. No tiene claves foráneas entrantes declaradas y sus registros son descriptivos, no vínculos automáticos con los pagos existentes. El alta de estos 5 métodos generó otros **5 registros de auditoría** en `tb_logs`.
+### Corrección definitiva de los métodos de pago
+
+| Tabla | Registros | Descripción |
+|---|---:|---|
+| `tbc_payment_methods_types` | **6** | Catálogo de tipos disponibles: débito, crédito, Spin digital, efectivo, SPEI y cupón. |
+| `tbd_user_payment_methods` | **5** | Métodos registrados por los compradores de los casos de prueba. |
+| `tb_payment_methods` | **5** | Catálogo obligatorio: débito, crédito, Spin digital, SPEI y cupón. |
+
+Los **5 registros de `tb_payment_methods` están activos**. La tabla no tiene claves foráneas entrantes declaradas; por ello, sus registros son descriptivos y no se vinculan automáticamente con los pagos ya realizados. Su inserción generó **5 eventos de creación adicionales** en `tb_logs`.
+
+Así, el total pasó de **103,915 a 103,925 filas**: cinco registros nuevos de métodos de pago y cinco de auditoría. El resto de los casos de compra permanece sin cambios.
 
 **Nota sobre las cifras anteriores:** una versión previa de documentación utilizaba **78,854 filas exportadas**. El respaldo definitivo del 6 de diciembre contiene **103,925**. El catálogo de 11,000 productos procede del trabajo previo de reducción para documentación; la presente actualización incorpora principalmente asociaciones de proveedores, listas de deseos, componentes de direcciones y sus eventos de auditoría. No se agregaron registros artificiales para alcanzar 48 componentes de dirección ni dos reembolsos monetarios.
 
@@ -87,14 +98,14 @@ Los valores de `db_user` registrados por los triggers pueden reflejar el definid
 
 ## 5. Documentación interactiva
 
-Se prepararon versiones actualizadas de la estructura, los conteos y los metadatos de ambos proyectos a partir del respaldo definitivo del 6 de diciembre, conservando sus funcionalidades de navegación e interacción.
+Los dos proyectos fueron **actualizados y publicados en GitHub Pages** a partir del respaldo definitivo del 6 de diciembre de 2026, conservando sus funcionalidades de navegación e interacción. La publicación corresponde al commit `f6eff1c` en la rama `master`.
 
 - [**Diagrama Entidad-Relación Extendido (MERE)**](https://jeysi06.github.io/Practicas_BDN_240234/practica04/docs/Diagrama_ER_Interactivo/)
 - [**Diccionario de Datos**](https://jeysi06.github.io/Practicas_BDN_240234/practica04/docs/Diccionario_Datos/)
 
 Los archivos principales se encuentran en `practica04/docs/Diagrama_ER_Interactivo/index.html` y `practica04/docs/Diccionario_Datos/index.html`. Ambos proyectos incluyen un archivo `data/schema.json` con su información estructurada.
 
-> **Publicación:** los enlaces de GitHub Pages mostrarán la actualización después de subir los archivos al repositorio y completar su publicación. En la vista de archivos de GitHub, `index.html` se muestra como código; para utilizar la interfaz hay que abrirlo en un navegador o acceder a GitHub Pages.
+> **Estado de publicación:** la documentación definitiva ya se subió a `master` y el Diccionario de Datos actualizado fue comprobado en GitHub Pages. Si el navegador muestra valores anteriores, recarga con **Ctrl + F5**. Al abrir `index.html` directamente desde GitHub se muestra el código; para usar la interfaz se debe ingresar mediante GitHub Pages o abrir el archivo localmente.
 
 ## 6. Consultas de verificación
 
@@ -127,4 +138,4 @@ Los cinco casos permiten comprobar los flujos de compra, pago, entrega, reclamac
 
 Un pago rechazado no equivale a una deuda saldada. Una reclamación resuelta mediante reemplazo no implica un segundo reembolso monetario y un cupón activo no demuestra devolución de saldo.
 
-**Respaldo de referencia:** `respaldo_db_test_7b_final_061226.sql` (6 de diciembre de 2026, exportación finalizada a las 09:49:23 según el archivo adjuntado). Se recomienda conservarlo de forma privada: puede incluir datos de usuarios y definiciones internas del servidor. La documentación publicada en GitHub Pages no requiere exponer el respaldo SQL completo.
+**Respaldo de referencia:** `respaldo_db_test_7b_final_061226.sql` (6 de diciembre de 2026, exportación finalizada a las 09:49:23). Se recomienda conservarlo de forma privada: puede incluir datos de usuarios y definiciones internas del servidor. La documentación publicada en GitHub Pages no requiere exponer el respaldo SQL completo.
