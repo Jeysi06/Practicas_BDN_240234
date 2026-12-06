@@ -1,21 +1,21 @@
 # Diccionario de Datos — db_test_7b
 
 **Motor:** MySQL 8.0.44 (mysqldump 10.13)  
-**Respaldo de referencia:** `respaldo061226.sql`  
-**SHA-256:** `3ca11b7e4ba91f040dc95a665664ff9de3208ef110cfa07b921c6938505298cf`  
+**Respaldo de referencia:** `respaldo061226_2.sql`  
+**SHA-256:** `ff55dd39bd2611d1bf7631d9aa63bc30727a4417b17bb3c1953071f7577f5699`  
 **Charset / collation:** `utf8mb4` / `utf8mb4_0900_ai_ci`
 
-**Resumen:** 25 tablas · 189 columnas · 36 claves foráneas · **103,915 registros** · 41 vistas · 72 triggers · 3 procedimientos.
+**Resumen:** 25 tablas · 189 columnas · 36 claves foráneas · **103,925 registros** · 41 vistas · 72 triggers · 3 procedimientos.
 
 ## Alcance y verificación
 
-Los registros por tabla son las filas incluidas en las sentencias `INSERT` del respaldo `respaldo061226.sql`. No son consultas en vivo. Las descripciones son editoriales y se conservaron del proyecto original cuando siguen aplicando; se ajustaron según los nombres y relaciones del respaldo. No se ejecutó SQL ni se modificó la base de datos.
+Los registros por tabla son las filas incluidas en las sentencias `INSERT` del respaldo `respaldo061226_2.sql`. No son consultas en vivo. Las descripciones son editoriales y se conservaron del proyecto original cuando siguen aplicando; se ajustaron según los nombres y relaciones del respaldo. No se ejecutó SQL ni se modificó la base de datos.
 
 ## Registros por tabla
 
 | Tabla | Grupo | Columnas | Registros |
 |---|---|---:|---:|
-| [tb_logs](#tb_logs) | tb | 8 | 53,692 |
+| [tb_logs](#tb_logs) | tb | 8 | 53,697 |
 | [tb_product_categories](#tb_product_categories) | tb | 5 | 11,423 |
 | [tb_products](#tb_products) | tb | 9 | 11,000 |
 | [tb_users](#tb_users) | tb | 8 | 7,523 |
@@ -37,11 +37,11 @@ Los registros por tabla son las filas incluidas en las sentencias `INSERT` del r
 | [tb_returns](#tb_returns) | tb | 7 | 1 |
 | [tbd_cancellation_items](#tbd_cancellation_items) | tbd | 7 | 1 |
 | [tbd_return_items](#tbd_return_items) | tbd | 7 | 1 |
-| [tb_payment_methods](#tb_payment_methods) | tb | 6 | 0 |
+| [tb_payment_methods](#tb_payment_methods) | tb | 6 | 5 |
 | [tbd_address_components](#tbd_address_components) | tbd | 8 | 33 |
 | [tbd_users_wishlist_products](#tbd_users_wishlist_products) | tbd | 5 | 5,000 |
 
-**Total:** 25 tablas · 189 columnas · 103,915 registros.
+**Total:** 25 tablas · 189 columnas · 103,925 registros.
 
 ## Vinculación lógica de la bitácora `tb_logs` (no es FOREIGN KEY)
 
@@ -78,8 +78,8 @@ DEFAULT «—» significa que no se declara valor predeterminado. PK = clave pri
 ### tb_logs
 
 - **Descripción:** Bitácora de auditoría: registra las operaciones Create, Read, Update y Delete realizadas sobre las tablas, con el usuario de base de datos y la fecha.
-- **Registros:** 53,692
-- **Clave primaria:** ID · **Próximo AUTO_INCREMENT:** 92607
+- **Registros:** 53,697
+- **Clave primaria:** ID · **Próximo AUTO_INCREMENT:** 92612
 
 | Columna | Tipo | NULL | DEFAULT | Clave | Referencia | Extra | Descripción |
 |---|---|---|---|---|---|---|---|
@@ -146,8 +146,8 @@ DEFAULT «—» significa que no se declara valor predeterminado. PK = clave pri
 ### tb_payment_methods
 
 - **Descripción:** Catálogo general de métodos de pago, con nombre, descripción y estado.
-- **Registros:** 0
-- **Clave primaria:** ID
+- **Registros:** 5
+- **Clave primaria:** ID · **Próximo AUTO_INCREMENT:** 6
 
 | Columna | Tipo | NULL | DEFAULT | Clave | Referencia | Extra | Descripción |
 |---|---|---|---|---|---|---|---|

@@ -7,13 +7,13 @@
 **Herramientas:** MySQL CMD, MySQL Workbench, Visual Studio Code, Git y GitHub  
 **Repositorio:** [Practicas_BDN_240234](https://github.com/Jeysi06/Practicas_BDN_240234)  
 **Última actualización documental:** 6 de diciembre de 2026  
-**Respaldo utilizado:** `respaldo061226.sql`
+**Respaldo utilizado:** `respaldo_db_test_7b_final_061226.sql` (adjuntado como `respaldo061226_2.sql`)
 
 ## 1. Descripción
 
 Esta práctica documenta **cinco simulaciones de compra** en una base de datos relacional de comercio electrónico. Se trabajó con usuarios y roles, carritos, órdenes por proveedor, métodos de pago, transacciones bancarias simuladas, envíos, reclamaciones, reemplazos, reembolsos y cancelaciones por inventario insuficiente.
 
-Además, se verificó la integridad de la información, se incorporaron datos de prueba para proveedores y listas de deseos y se sincronizaron el **Diagrama Entidad-Relación Interactivo** y el **Diccionario de Datos** con el respaldo actualizado del **6 de diciembre de 2026**.
+Además, se verificó la integridad de la información, se incorporaron datos de prueba para proveedores y listas de deseos y se prepararon versiones actualizadas del **Diagrama Entidad-Relación Interactivo** y el **Diccionario de Datos** a partir del respaldo del **6 de diciembre de 2026**.
 
 ## 2. Casos de prueba
 
@@ -35,7 +35,7 @@ Además, se verificó la integridad de la información, se incorporaron datos de
 
 ## 3. Estructura y contenido del respaldo actualizado
 
-El archivo `respaldo061226.sql` contiene la estructura y los datos exportados de `db_test_7b` con las siguientes cifras:
+El respaldo definitivo del 6 de diciembre de 2026 contiene la estructura y los datos exportados de `db_test_7b` con las siguientes cifras:
 
 | Elemento | Cantidad |
 |---|---:|
@@ -45,8 +45,8 @@ El archivo `respaldo061226.sql` contiene la estructura y los datos exportados de
 | Vistas | **41** |
 | Triggers | **72** |
 | Procedimientos almacenados | **3** |
-| Filas exportadas en total | **103,915** |
-| Registros de auditoría en `tb_logs` | **53,692** |
+| Filas exportadas en total | **103,925** |
+| Registros de auditoría en `tb_logs` | **53,697** |
 
 ### Datos principales verificados
 
@@ -63,14 +63,15 @@ El archivo `respaldo061226.sql` contiene la estructura y los datos exportados de
 | `tb_orders` | 7 | 6 entregadas y 1 cancelada. |
 | `tbd_order_items` | 22 | 21 registros en órdenes entregadas y 1 en la orden cancelada. |
 | `tb_payments` | 22 | 18 aprobados y 4 rechazados. |
+| `tb_payment_methods` | **5** | Catálogo obligatorio: débito, crédito, Spin digital, SPEI y cupón. Todos activos. |
 | `tb_payment_transaction` | 22 | Una transacción por pago. |
 | `tb_shipments` | 7 | Incluye envíos originales, reemplazo y entrega fallida. |
 | `tb_returns` | 1 | Reclamación del Caso 2, resuelta mediante reemplazo. |
 | `tb_refunds` | 1 | Reembolso monetario del Caso 3, por $1,699.00. |
 
-El catálogo `tbc_payment_methods_types` conserva **6 tipos de pago**: débito, crédito, Spin digital, efectivo, SPEI y cupón. En `tbd_user_payment_methods` hay **5 métodos registrados** por los compradores; efectivo no fue utilizado en los cinco casos. La tabla adicional `tb_payment_methods` permanece vacía, sin claves foráneas entrantes declaradas.
+El catálogo `tbc_payment_methods_types` conserva **6 tipos de pago**: débito, crédito, Spin digital, efectivo, SPEI y cupón. En `tbd_user_payment_methods` hay **5 métodos registrados** por los compradores; efectivo no fue utilizado en los cinco casos. La tabla adicional `tb_payment_methods` ahora contiene **5 registros activos**, incorporados conforme al requisito de la práctica. No tiene claves foráneas entrantes declaradas y sus registros son descriptivos, no vínculos automáticos con los pagos existentes. El alta de estos 5 métodos generó otros **5 registros de auditoría** en `tb_logs`.
 
-**Nota sobre las cifras anteriores:** una versión previa de documentación utilizaba **78,854 filas exportadas**. El respaldo del 6 de diciembre contiene **103,915**. El catálogo de 11,000 productos procede del trabajo previo de reducción para documentación; la presente actualización incorpora principalmente asociaciones de proveedores, listas de deseos, componentes de direcciones y sus eventos de auditoría. No se agregaron registros artificiales para alcanzar 48 componentes de dirección ni dos reembolsos monetarios.
+**Nota sobre las cifras anteriores:** una versión previa de documentación utilizaba **78,854 filas exportadas**. El respaldo definitivo del 6 de diciembre contiene **103,925**. El catálogo de 11,000 productos procede del trabajo previo de reducción para documentación; la presente actualización incorpora principalmente asociaciones de proveedores, listas de deseos, componentes de direcciones y sus eventos de auditoría. No se agregaron registros artificiales para alcanzar 48 componentes de dirección ni dos reembolsos monetarios.
 
 ## 4. Trazabilidad y auditoría
 
@@ -86,12 +87,12 @@ Los valores de `db_user` registrados por los triggers pueden reflejar el definid
 
 ## 5. Documentación interactiva
 
-La estructura, los conteos y los metadatos de los proyectos fueron actualizados a partir del respaldo del 6 de diciembre, conservando sus funcionalidades de navegación e interacción.
+Se prepararon versiones actualizadas de la estructura, los conteos y los metadatos de ambos proyectos a partir del respaldo definitivo del 6 de diciembre, conservando sus funcionalidades de navegación e interacción.
 
 - [**Diagrama Entidad-Relación Extendido (MERE)**](https://jeysi06.github.io/Practicas_BDN_240234/practica04/docs/Diagrama_ER_Interactivo/)
 - [**Diccionario de Datos**](https://jeysi06.github.io/Practicas_BDN_240234/practica04/docs/Diccionario_Datos/)
 
-Los archivos principales se encuentran en `practica04/docs/Diagrama_ER_Interactivo/index.html` y `practica04/docs/Diccionario_Datos/index.html`. Ambos proyectos incluyen un archivo `data/schema.json` con la información actualizada.
+Los archivos principales se encuentran en `practica04/docs/Diagrama_ER_Interactivo/index.html` y `practica04/docs/Diccionario_Datos/index.html`. Ambos proyectos incluyen un archivo `data/schema.json` con su información estructurada.
 
 > **Publicación:** los enlaces de GitHub Pages mostrarán la actualización después de subir los archivos al repositorio y completar su publicación. En la vista de archivos de GitHub, `index.html` se muestra como código; para utilizar la interfaz hay que abrirlo en un navegador o acceder a GitHub Pages.
 
@@ -110,6 +111,8 @@ SELECT COUNT(*) FROM db_test_7b.tbd_products_users_providers;
 SELECT COUNT(DISTINCT user_ID) FROM db_test_7b.tbd_products_users_providers;
 SELECT COUNT(*) FROM db_test_7b.tbd_users_wishlist_products;
 SELECT COUNT(*) FROM db_test_7b.tbd_address_components;
+SELECT COUNT(*) FROM db_test_7b.tb_payment_methods;
+SELECT COUNT(*) FROM db_test_7b.tb_logs;
 
 -- Estados de las órdenes
 SELECT fulfillment_status, COUNT(*) AS total
@@ -124,4 +127,4 @@ Los cinco casos permiten comprobar los flujos de compra, pago, entrega, reclamac
 
 Un pago rechazado no equivale a una deuda saldada. Una reclamación resuelta mediante reemplazo no implica un segundo reembolso monetario y un cupón activo no demuestra devolución de saldo.
 
-**Respaldo de referencia:** `respaldo061226.sql` (6 de diciembre de 2026). Se recomienda conservarlo de forma privada: puede incluir datos de usuarios y definiciones internas del servidor. La documentación publicada en GitHub Pages no requiere exponer el respaldo SQL completo.
+**Respaldo de referencia:** `respaldo_db_test_7b_final_061226.sql` (6 de diciembre de 2026, exportación finalizada a las 09:49:23 según el archivo adjuntado). Se recomienda conservarlo de forma privada: puede incluir datos de usuarios y definiciones internas del servidor. La documentación publicada en GitHub Pages no requiere exponer el respaldo SQL completo.

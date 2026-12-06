@@ -3,14 +3,14 @@
   "engine": "MySQL 8.0.44 (mysqldump 10.13)",
   "charset": "utf8mb4",
   "collation": "utf8mb4_0900_ai_ci",
-  "source": "respaldo061226.sql",
-  "sourceSha256": "3ca11b7e4ba91f040dc95a665664ff9de3208ef110cfa07b921c6938505298cf",
+  "source": "respaldo061226_2.sql",
+  "sourceSha256": "ff55dd39bd2611d1bf7631d9aa63bc30727a4417b17bb3c1953071f7577f5699",
   "generated": "2026-12-06",
   "totals": {
     "tables": 25,
     "columns": 189,
     "foreignKeys": 36,
-    "rows": 103915,
+    "rows": 103925,
     "views": 41,
     "procedures": 3,
     "triggers": 72
@@ -148,8 +148,8 @@
       "group": "tb",
       "groupLabel": "tb · Entidades principales",
       "description": "Bitácora de auditoría: registra las operaciones Create, Read, Update y Delete realizadas sobre las tablas, con el usuario de base de datos y la fecha.",
-      "rowCount": 53692,
-      "autoIncrementNext": 92607,
+      "rowCount": 53697,
+      "autoIncrementNext": 92612,
       "primaryKey": [
         "ID"
       ],
@@ -710,8 +710,8 @@
       "group": "tb",
       "groupLabel": "tb · Entidades principales",
       "description": "Catálogo general de métodos de pago, con nombre, descripción y estado.",
-      "rowCount": 0,
-      "autoIncrementNext": null,
+      "rowCount": 5,
+      "autoIncrementNext": 6,
       "primaryKey": [
         "ID"
       ],
@@ -4769,7 +4769,7 @@
       ],
       "kind": "logical_audit",
       "isForeignKey": false,
-      "eventCountInBackup": 0,
+      "eventCountInBackup": 5,
       "triggerCount": 3
     },
     {
